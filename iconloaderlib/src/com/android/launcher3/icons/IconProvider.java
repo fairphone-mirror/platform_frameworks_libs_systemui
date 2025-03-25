@@ -303,12 +303,12 @@ public class IconProvider {
         public void onReceive(Context context, Intent intent) {
             switch (intent.getAction()) {
                 case ACTION_TIMEZONE_CHANGED:
+                case ACTION_DATE_CHANGED:
+                case ACTION_TIME_CHANGED:
                     if (mClock != null) {
                         mCallback.onAppIconChanged(mClock.getPackageName(), Process.myUserHandle());
                     }
                     // follow through
-                case ACTION_DATE_CHANGED:
-                case ACTION_TIME_CHANGED:
                     if (mCalendar != null) {
                         for (UserHandle user
                                 : context.getSystemService(UserManager.class).getUserProfiles()) {
